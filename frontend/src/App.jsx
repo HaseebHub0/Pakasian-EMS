@@ -5,6 +5,12 @@ import { Toaster } from 'react-hot-toast';
 import { store } from './store/store';
 import Login from './pages/Login';
 import Dashboard from './pages/Dashboard';
+import AttendancePage from './pages/AttendancePage';
+import AttendanceDashboard from './pages/AttendanceDashboard';
+import ShiftManagement from './pages/ShiftManagement';
+import LeaveApplication from './pages/LeaveApplication';
+import LeaveApproval from './pages/LeaveApproval';
+import LeaveManagement from './pages/LeaveManagement';
 import NotFound from './pages/NotFound';
 import ProtectedRoute from './components/auth/ProtectedRoute';
 
@@ -21,6 +27,54 @@ function App() {
             element={
               <ProtectedRoute>
                 <Dashboard />
+              </ProtectedRoute>
+            }
+          />
+          <Route
+            path="/attendance"
+            element={
+              <ProtectedRoute>
+                <AttendancePage />
+              </ProtectedRoute>
+            }
+          />
+          <Route
+            path="/attendance/reports"
+            element={
+              <ProtectedRoute>
+                <AttendanceDashboard />
+              </ProtectedRoute>
+            }
+          />
+          <Route
+            path="/shifts"
+            element={
+              <ProtectedRoute>
+                <ShiftManagement />
+              </ProtectedRoute>
+            }
+          />
+          <Route
+            path="/leaves/apply"
+            element={
+              <ProtectedRoute>
+                <LeaveApplication />
+              </ProtectedRoute>
+            }
+          />
+          <Route
+            path="/leaves/approval"
+            element={
+              <ProtectedRoute>
+                <LeaveApproval />
+              </ProtectedRoute>
+            }
+          />
+          <Route
+            path="/leaves"
+            element={
+              <ProtectedRoute>
+                <LeaveManagement />
               </ProtectedRoute>
             }
           />

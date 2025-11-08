@@ -52,4 +52,30 @@ export const loginAPI = (credentials) => API.post('/auth/login', credentials);
 export const registerAPI = (userData) => API.post('/auth/register', userData);
 export const getMeAPI = () => API.get('/auth/me');
 
+// Attendance APIs
+export const markAttendanceAPI = (data) => API.post('/attendance/mark', data);
+export const getAttendanceAPI = (params) => API.get('/attendance', { params });
+export const getTodayAttendanceAPI = () => API.get('/attendance/today');
+export const getAttendanceStatsAPI = (params) => API.get('/attendance/stats', { params });
+export const updateAttendanceAPI = (id, data) => API.put(`/attendance/${id}`, data);
+
+// Shift APIs
+export const createShiftAPI = (data) => API.post('/shifts', data);
+export const getShiftsAPI = (params) => API.get('/shifts', { params });
+export const getShiftAPI = (id) => API.get(`/shifts/${id}`);
+export const updateShiftAPI = (id, data) => API.put(`/shifts/${id}`, data);
+export const deleteShiftAPI = (id) => API.delete(`/shifts/${id}`);
+
+// Leave APIs
+export const applyLeaveAPI = (data) => API.post('/leaves/apply', data);
+export const getLeavesAPI = (params) => API.get('/leaves', { params });
+export const getLeaveAPI = (id) => API.get(`/leaves/${id}`);
+export const approveLeaveAPI = (id, data) => API.put(`/leaves/${id}/approve`, data);
+export const cancelLeaveAPI = (id) => API.put(`/leaves/${id}/cancel`);
+export const getLeaveBalanceAPI = (params) => API.get('/leaves/balance', { params });
+
+// User APIs
+export const getUsersAPI = (params) => API.get('/users', { params });
+export const getUserAPI = (id) => API.get(`/users/${id}`);
+
 export default API;

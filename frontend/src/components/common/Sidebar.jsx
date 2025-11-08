@@ -6,7 +6,9 @@ import {
   Calendar, 
   FileText, 
   Settings,
-  Clock
+  Clock,
+  BarChart3,
+  CheckCircle
 } from 'lucide-react';
 
 const Sidebar = () => {
@@ -14,10 +16,13 @@ const Sidebar = () => {
 
   const menuItems = [
     { path: '/dashboard', icon: LayoutDashboard, label: 'Dashboard' },
+    { path: '/attendance', icon: Clock, label: 'Mark Attendance' },
+    { path: '/attendance/reports', icon: BarChart3, label: 'Attendance Reports' },
+    { path: '/leaves/apply', icon: Calendar, label: 'Apply Leave' },
+    { path: '/leaves', icon: FileText, label: 'My Leaves' },
+    { path: '/leaves/approval', icon: CheckCircle, label: 'Leave Approval' },
+    { path: '/shifts', icon: Calendar, label: 'Shifts' },
     { path: '/employees', icon: Users, label: 'Employees' },
-    { path: '/attendance', icon: Clock, label: 'Attendance' },
-    { path: '/leaves', icon: Calendar, label: 'Leaves' },
-    { path: '/reports', icon: FileText, label: 'Reports' },
     { path: '/settings', icon: Settings, label: 'Settings' },
   ];
 
