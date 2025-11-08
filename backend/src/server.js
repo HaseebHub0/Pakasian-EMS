@@ -17,8 +17,13 @@ const app = express();
 // Middlewares
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
-app.use(cors({ origin: process.env.CLIENT_URL }));
-app.use(helmet());
+app.use(cors({ 
+  origin: ['http://localhost:3000', 'http://localhost:5173', process.env.CLIENT_URL].filter(Boolean),
+  credentials: true
+}));
+app.use(helmet({
+  crossOriginResourcePolicy: { policy: "cross-origin" }
+}));
 app.use(morgan('dev'));
 
 // Routes
@@ -26,6 +31,10 @@ app.use('/api/auth', require('./routes/authRoutes'));
 app.use('/api/attendance', require('./routes/attendanceRoutes'));
 app.use('/api/shifts', require('./routes/shiftRoutes'));
 app.use('/api/leaves', require('./routes/leaveRoutes'));
+app.use('/api/advances', require('./routes/advanceRoutes'));
+app.use('/api/payroll', require('./routes/payrollRoutes'));
+app.use('/api/reports', require('./routes/reportRoutes'));
+app.use('/api/audit-logs', require('./routes/auditRoutes'));
 app.use('/api/users', require('./routes/userRoutes'));
 
 // Health check

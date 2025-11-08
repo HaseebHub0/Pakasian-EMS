@@ -1,5 +1,6 @@
 const mongoose = require('mongoose');
 const dotenv = require('dotenv');
+const bcrypt = require('bcryptjs');
 const User = require('../models/User');
 const Shift = require('../models/Shift');
 
@@ -28,13 +29,25 @@ const seedData = async () => {
 
     console.log('✅ Created default shift');
 
-    // Create users
+    // Hash passwords before creating users
+    const hashPassword = async (password) => {
+      const salt = await bcrypt.genSalt(10);
+      return await bcrypt.hash(password, salt);
+    };
+
+    // Hash all passwords first (meeting password policy: min 8 chars, uppercase, lowercase, number)
+    const adminPassword = await hashPassword('Admin123');
+    const hrPassword = await hashPassword('Hr123456');
+    const accPassword = await hashPassword('Acc12345');
+    const empPassword = await hashPassword('Emp12345');
+
+    // Create users with hashed passwords
     const users = [
       {
         employeeId: 'EMP001',
         name: 'Admin User',
         email: 'admin@hrms.com',
-        password: 'admin123',
+        password: adminPassword,
         role: 'admin',
         department: 'IT',
         designation: 'System Admin',
@@ -45,7 +58,7 @@ const seedData = async () => {
         employeeId: 'EMP002',
         name: 'HR Manager',
         email: 'hr@hrms.com',
-        password: 'hr123',
+        password: hrPassword,
         role: 'hr',
         department: 'Human Resources',
         designation: 'HR Manager',
@@ -56,7 +69,7 @@ const seedData = async () => {
         employeeId: 'EMP003',
         name: 'Accountant',
         email: 'accountant@hrms.com',
-        password: 'acc123',
+        password: accPassword,
         role: 'accountant',
         department: 'Finance',
         designation: 'Senior Accountant',
@@ -67,7 +80,7 @@ const seedData = async () => {
         employeeId: 'EMP004',
         name: 'Ali Ahmed',
         email: 'ali@hrms.com',
-        password: 'emp123',
+        password: empPassword,
         role: 'employee',
         department: 'IT',
         designation: 'Software Developer',
@@ -78,7 +91,7 @@ const seedData = async () => {
         employeeId: 'EMP005',
         name: 'Fatima Khan',
         email: 'fatima@hrms.com',
-        password: 'emp123',
+        password: empPassword,
         role: 'employee',
         department: 'Marketing',
         designation: 'Marketing Executive',
@@ -91,11 +104,11 @@ const seedData = async () => {
     console.log('✅ Created sample users');
 
     console.log('\n📋 Login Credentials:');
-    console.log('Admin     : admin@hrms.com / admin123');
-    console.log('HR        : hr@hrms.com / hr123');
-    console.log('Accountant: accountant@hrms.com / acc123');
-    console.log('Employee  : ali@hrms.com / emp123');
-    console.log('Employee  : fatima@hrms.com / emp123');
+    console.log('Admin     : admin@hrms.com / Admin123');
+    console.log('HR        : hr@hrms.com / Hr123456');
+    console.log('Accountant: accountant@hrms.com / Acc12345');
+    console.log('Employee  : ali@hrms.com / Emp12345');
+    console.log('Employee  : fatima@hrms.com / Emp12345');
 
     process.exit(0);
   } catch (error) {

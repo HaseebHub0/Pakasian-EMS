@@ -30,6 +30,22 @@ exports.protect = async (req, res, next) => {
       });
     }
 
+    // Check if user account is still active
+    if (req.user.status !== 'active') {
+      return res.status(403).json({ 
+        success: false, 
+        message: 'Your account is inactive. Contact admin.' 
+      });
+    }
+
+    // Check if password was changed after token was issued
+    if (req.user.changedPasswordAfter(decoded.iat)) {
+      return res.status(401).json({ 
+        success: false, 
+        message: 'Password was recently changed. Please login again.' 
+      });
+    }
+
     next();
   } catch (error) {
     return res.status(401).json({ 

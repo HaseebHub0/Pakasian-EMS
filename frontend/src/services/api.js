@@ -74,6 +74,37 @@ export const approveLeaveAPI = (id, data) => API.put(`/leaves/${id}/approve`, da
 export const cancelLeaveAPI = (id) => API.put(`/leaves/${id}/cancel`);
 export const getLeaveBalanceAPI = (params) => API.get('/leaves/balance', { params });
 
+// Advance APIs
+export const requestAdvanceAPI = (data) => API.post('/advances/request', data);
+export const getAdvancesAPI = (params) => API.get('/advances', { params });
+export const getAdvanceAPI = (id) => API.get(`/advances/${id}`);
+export const approveAdvanceAPI = (id, data) => API.put(`/advances/${id}/approve`, data);
+export const disburseAdvanceAPI = (id) => API.put(`/advances/${id}/disburse`);
+export const recordInstallmentAPI = (id, data) => API.put(`/advances/${id}/installment`, data);
+export const getPendingDashboardAPI = () => API.get('/advances/pending/dashboard');
+
+// Payroll APIs
+export const generatePayrollAPI = (data) => API.post('/payroll/generate', data);
+export const generateBulkPayrollAPI = (data) => API.post('/payroll/generate-bulk', data);
+export const getPayrollsAPI = (params) => API.get('/payroll', { params });
+export const getPayrollAPI = (id) => API.get(`/payroll/${id}`);
+export const approvePayrollAPI = (id, data) => API.put(`/payroll/${id}/approve`, data);
+export const markPayrollPaidAPI = (id, data) => API.put(`/payroll/${id}/mark-paid`, data);
+export const downloadPayslipAPI = (id) => API.get(`/payroll/${id}/payslip`, { responseType: 'blob' });
+export const sendPayslipEmailAPI = (id) => API.post(`/payroll/${id}/send-email`);
+
+// Report APIs
+export const getDashboardStatsAPI = () => API.get('/reports/dashboard');
+export const getAttendanceReportAPI = (params) => API.get('/reports/attendance', { params });
+export const getPayrollReportAPI = (params) => API.get('/reports/payroll', { params });
+export const getLeaveReportAPI = (params) => API.get('/reports/leaves', { params });
+export const getAdvanceReportAPI = (params) => API.get('/reports/advances', { params });
+export const getOvertimeReportAPI = (params) => API.get('/reports/overtime', { params });
+export const getDepartmentReportAPI = (params) => API.get('/reports/departments', { params });
+export const exportAttendanceExcelAPI = (params) => API.get('/reports/attendance/export', { params, responseType: 'blob' });
+export const exportPayrollExcelAPI = (params) => API.get('/reports/payroll/export', { params, responseType: 'blob' });
+export const exportLeaveExcelAPI = (params) => API.get('/reports/leaves/export', { params, responseType: 'blob' });
+
 // User APIs
 export const getUsersAPI = (params) => API.get('/users', { params });
 export const getUserAPI = (id) => API.get(`/users/${id}`);

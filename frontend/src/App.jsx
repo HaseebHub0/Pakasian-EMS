@@ -11,6 +11,14 @@ import ShiftManagement from './pages/ShiftManagement';
 import LeaveApplication from './pages/LeaveApplication';
 import LeaveApproval from './pages/LeaveApproval';
 import LeaveManagement from './pages/LeaveManagement';
+import AdvanceRequest from './pages/AdvanceRequest';
+import AdvanceApproval from './pages/AdvanceApproval';
+import AdvanceManagement from './pages/AdvanceManagement';
+import PayrollManagement from './pages/PayrollManagement';
+import PayslipView from './pages/PayslipView';
+import Reports from './pages/Reports';
+import Employees from './pages/Employees';
+import Settings from './pages/Settings';
 import NotFound from './pages/NotFound';
 import ProtectedRoute from './components/auth/ProtectedRoute';
 
@@ -75,6 +83,70 @@ function App() {
             element={
               <ProtectedRoute>
                 <LeaveManagement />
+              </ProtectedRoute>
+            }
+          />
+          <Route
+            path="/advances/request"
+            element={
+              <ProtectedRoute>
+                <AdvanceRequest />
+              </ProtectedRoute>
+            }
+          />
+          <Route
+            path="/advances/approval"
+            element={
+              <ProtectedRoute>
+                <AdvanceApproval />
+              </ProtectedRoute>
+            }
+          />
+          <Route
+            path="/advances"
+            element={
+              <ProtectedRoute>
+                <AdvanceManagement />
+              </ProtectedRoute>
+            }
+          />
+          <Route
+            path="/payroll"
+            element={
+              <ProtectedRoute>
+                <PayrollManagement />
+              </ProtectedRoute>
+            }
+          />
+          <Route
+            path="/payroll/:id"
+            element={
+              <ProtectedRoute>
+                <PayslipView />
+              </ProtectedRoute>
+            }
+          />
+          <Route
+            path="/reports"
+            element={
+              <ProtectedRoute>
+                <Reports />
+              </ProtectedRoute>
+            }
+          />
+          <Route
+            path="/employees"
+            element={
+              <ProtectedRoute>
+                <Employees />
+              </ProtectedRoute>
+            }
+          />
+          <Route
+            path="/settings"
+            element={
+              <ProtectedRoute>
+                <Settings />
               </ProtectedRoute>
             }
           />
